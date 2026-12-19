@@ -1,0 +1,6 @@
+{
+  "name": "Boom Vui 3D",
+  "description": "Trò chơi đấu bom sinh tử 3D phong cách anime với bot thông minh, thú cưỡi kỹ năng và hàng nghìn trang phục thời trang.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

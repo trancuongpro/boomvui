@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Baloo 2', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Inflated 3D Glossy Balloon Letterforms strictly for "Boom Vui" on Welcome Splash */
+@keyframes balloonFloatWiggle {
+  0%, 100% {
+    transform: translateY(0px) rotate(-4deg) scale(1, 1);
+  }
+  25% {
+    transform: translateY(-16px) rotate(3.5deg) scale(1.04, 0.97);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-2.5deg) scale(0.98, 1.04);
+  }
+  75% {
+    transform: translateY(-20px) rotate(4.5deg) scale(1.03, 0.98);
+  }
+}
+
+.boom-balloon-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  animation: balloonFloatWiggle 2.9s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.boom-balloon-orb {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-family: 'Fredoka', 'Baloo 2', sans-serif;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 3px 0 rgba(15, 23, 42, 0.45), 0 6px 14px rgba(15, 23, 42, 0.35);
+  box-shadow:
+    inset -8px -12px 18px rgba(15, 23, 42, 0.32),
+    inset 8px 10px 16px rgba(255, 255, 255, 0.55),
+    0 14px 24px rgba(15, 23, 42, 0.45);
+  border: 2.5px solid rgba(255, 255, 255, 0.65);
+}
+
+.boom-balloon-orb::before {
+  content: '';
+  position: absolute;
+  top: 12%;
+  left: 16%;
+  width: 34%;
+  height: 22%;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.15) 75%, transparent 100%);
+  transform: rotate(-28deg);
+  pointer-events: none;
+}
+
+.boom-balloon-orb::after {
+  content: '';
+  position: absolute;
+  bottom: 14%;
+  right: 18%;
+  width: 12%;
+  height: 12%;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+@keyframes neonSweep {
+  0% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.55));
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: drop-shadow(0 0 13px rgba(56, 189, 248, 0.85)) drop-shadow(0 0 4px rgba(254, 240, 138, 0.9));
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.55));
+  }
+}
+
+.lobby-neon-boom {
+  background: linear-gradient(
+    110deg,
+    #f59e0b 0%,
+    #fde047 22%,
+    #ffffff 34%,
+    #38bdf8 48%,
+    #fde047 64%,
+    #ffffff 78%,
+    #f59e0b 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: neonSweep 3.4s ease-in-out infinite;
+}
+
+@keyframes designerNeonPulse {
+  0%, 100% {
+    color: #fde047;
+    text-shadow: 0 0 6px rgba(250, 204, 21, 0.55), 0 0 14px rgba(56, 189, 248, 0.35);
+    opacity: 0.9;
+  }
+  50% {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.95), 0 0 22px rgba(250, 204, 21, 0.85);
+    opacity: 1;
+  }
+}
+
+.designer-neon-credit {
+  animation: designerNeonPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes titleHaloBlink {
+  0%, 100% {
+    opacity: 0.78;
+    filter: brightness(1) drop-shadow(0 0 8px currentColor);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.35) drop-shadow(0 0 18px currentColor);
+  }
+}
+
+.title-halo-blink {
+  animation: titleHaloBlink 1.35s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+@keyframes screenFadeIn {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-screen-in {
+  animation: screenFadeIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom thin scrollbar for locker grid */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.25);
+  border-radius: 9999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(251, 191, 36, 0.7);
+}
